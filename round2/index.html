@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>冲刺解说盲听 · FramePilot</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 100px;max-width:830px;background:#09131c;color:#f2f6fa;font:16px/1.6 system-ui,sans-serif}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{color:#ffda51;letter-spacing:.12em;font-weight:900;font-size:14px}a{color:#b6d6f2;letter-spacing:0}h1{font-size:clamp(26px,6vw,40px);margin:28px 0 0}p,small{color:#abc0cf}p{margin:6px 0 18px}blockquote{margin:18px 0;padding:4px 14px;border-left:3px solid #ffda51;color:#e2ebf3}button{font:inherit;font-weight:650;color:inherit;background:#223546;cursor:pointer;border:0;border-radius:10px;padding:9px 14px}button:active{transform:scale(.97)}button[aria-pressed=true],#all{color:#0c141c;background:#ffda51}nav{position:sticky;top:0;background:#09131cf5;padding:12px 0;z-index:2}article{border:1px solid #293b4a;background:#101f2b;padding:12px;border-radius:16px;min-width:0}article.active{border-color:#ffda51}strong{font-size:21px}audio{width:100%;display:block;height:40px;margin-top:10px}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}footer{margin:22px 0}h2{font-size:17px;margin:16px 0 7px}summary{cursor:pointer;color:#ffda51}#result{font-size:14px;color:#ffda51}article small{display:block;margin-top:8px;color:#8cf3db}article small:empty{display:none}@media(max-width:660px){main{grid-template-columns:1fr}button{font-size:14px;padding:8px 12px}nav{flex-wrap:wrap}body{padding-top:16px}header{font-size:12px}}
+</style>
+<header>FRAMEPILOT　/　02 <a href="../listen/">第一轮 ↗</a></header>
+<h1>冲线那一刻，谁更像现场？</h1><p>第二轮 · 同稿 · 每条 15 秒 · AI 干声 · 无配乐</p>
+<blockquote>最后十米，赤焰还在领先！看中间，雪球追上来了！还差半个身位，最后三米，两只飞鸡并排了！冲线！是谁？是雪球！五十九秒六四，压线逆转！</blockquote>
+<small>仅供试听。播放即表示同意遵守适用的 <a href="LICENSE.txt">样音许可</a>，不同意请勿播放。</small><nav><button id="all">▶ 连续试听</button><span id="result" aria-live="polite"></span><button id="reveal">揭晓声线</button></nav>
+<main></main>
+<footer><small>可多选，偏好只保存在当前浏览器。</small><button id="reset">清除偏好</button></footer>
+<details><summary>如何比较这些声音？</summary><p>先听“雪球追上来了”的情绪，再听“冲线！是谁？”的停顿，最后听成绩是否清晰。请把喜欢的字母发回聊天。</p><p>编号固定。各声线使用相同文字，合成语速可不同。统一响度，按录音长度保调调整语速或停顿，变更见揭晓信息。新增版本都以已发布的合成声作参考。台词用于声线测试，非逐帧赛事复盘。</p></details>
+<details><summary>来源与使用说明（含模型名）</summary><p>新样音使用 <a href="https://huggingface.co/spaces/JyuViole/Qwen3-TTS-Demo-CPU">Qwen3-TTS</a> 和 <a href="https://huggingface.co/spaces/feeday/IndexTTS-2">IndexTTS 2</a> 云端演示。IndexTTS 样音受 <a href="LICENSE.txt">bilibili Model Use License Agreement</a> 约束，不得用于未经许可的模型改进或其他用途。此处仅作合成配音听感比较。</p><small>Any modifications made to the original model in this Derivative Work are not endorsed, warranted, or guaranteed by the original right-holder of the original model, and the original right-holder disclaims all liability related to this Derivative Work.</small></details><p><a href="../">返回完整比赛</a></p><script>
+const names={"J":"Edge TTS · 晓晓（首轮 G）","K":"Qwen3-TTS 0.6B Base · B 尾句参考，保调加速约 9.6%","L":"Edge TTS · 云希（首轮 B）","M":"IndexTTS 2 · B 开头参考，喜悦与惊讶情绪向量，原速的 90%，另补句间停顿","N":"Edge TTS · 晓伊（首轮 E）","O":"Qwen3-TTS 0.6B Base · B 开头参考，保调加速约 5.9%"}, $=s=>document.querySelector(s), main=$('main'),players=[],letters=Object.keys(names),key='fp-sprint-v2';
+let picks=new Set(),auto=false,blind=true;
+try{picks=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{}
+function refresh(){
+ $('#result').textContent=picks.size?'已选 '+letters.filter(l=>picks.has(l)).join(' '):'选出喜欢的声音';
+ $('#all').textContent=auto?'■ 停止连播':'▶ 连续试听';
+ $('#reveal').textContent=blind?'揭晓声线':'隐藏声线';
+ letters.forEach(l=>{$('#'+l+' button').setAttribute('aria-pressed',picks.has(l));$('#'+l+' small').textContent=blind?'':names[l]});
+ try{localStorage.setItem(key,JSON.stringify([...picks]))}catch{}
+}
+function start(i){players.forEach(p=>p.pause());let p=players[i];p.currentTime=0;p.play().catch(()=>{auto=false;refresh();$('#result').textContent='请点播放器继续'})}
+letters.forEach((l,i)=>{
+ let card=document.createElement('article');card.id=l;
+ card.innerHTML='<div class="row"><strong>'+l+'</strong><button aria-label="喜欢 '+l+'">♥ 喜欢</button></div><audio aria-label="样音 '+l+'" controls preload="metadata" src="'+l+'.mp3"></audio><small></small>';
+ main.append(card);let p=card.querySelector('audio');players.push(p);
+ card.querySelector('button').onclick=()=>{if(picks.has(l))picks.delete(l);else picks.add(l);refresh()};
+ p.onplay=()=>{players.forEach(x=>{if(x!==p)x.pause()});card.classList.add('active');if(auto)$('#all').textContent='■ 停止 · '+l};
+ p.onpause=()=>card.classList.remove('active');
+ p.onended=()=>{if(auto&&i+1<letters.length)start(i+1);else{auto=false;refresh()}}
+});
+$('#all').onclick=()=>{auto=!auto;refresh();if(auto)start(0);else players.forEach(x=>x.pause())};
+$('#reveal').onclick=()=>{blind=!blind;refresh()};
+$('#reset').onclick=()=>{picks.clear();refresh()};refresh()
+</script></html>
