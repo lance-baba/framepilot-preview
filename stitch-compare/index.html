@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1">
+<title>拼个图 · 两个版本，随时切换 | CX99</title>
+<meta property="og:image" content="https://lance-baba.github.io/framepilot-preview/stitch-compare/cover-b.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#19182b;font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:970px;min-height:100svh;margin:auto;padding:26px;display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;gap:0 8%}
+header,.tabs,.info{grid-column:2}.stage{grid-column:1;grid-row:1/5;justify-self:center;width:min(100%,50svh);position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:20px;background:#141222;box-shadow:0 18px 45px #18215520}
+header{align-self:end}h1{margin:.35em 0 .15em;font-size:clamp(34px,4vw,53px);letter-spacing:-.04em}
+.brand{display:flex;align-items:center;gap:8px;font-weight:850;font-size:19px;letter-spacing:-.035em}svg{display:block}
+small{font-size:13px;font-weight:500;color:#6d6a77;letter-spacing:.03em}header small{margin-left:auto}
+button,a{color:inherit;touch-action:manipulation;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:0;background:none}button:focus-visible,a:focus-visible{outline:3px solid #ed9c30;outline-offset:2px}
+.tabs{border-radius:14px;background:#e9e8e4;padding:4px;display:flex;gap:3px;align-self:end;margin:24px 0 8px}
+.tabs button{flex:1;min-height:45px;font-weight:680;font-size:15px;color:#605d68;border-radius:11px}
+.tabs [aria-pressed=true]{background:#fff;color:#4335bd;box-shadow:0 2px 6px #1d20491a}
+video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}video.on{opacity:1;pointer-events:auto}
+#play{position:absolute;inset:0;margin:auto;color:white;background:#19143094;width:66px;height:66px;border:1.5px solid #ffffffc4;display:grid;place-items:center;border-radius:50%;backdrop-filter:blur(7px)}#play[hidden]{display:none}
+.info{align-self:start}.jumps,.downloads{display:flex;gap:9px}
+.jumps{margin:12px auto 22px}.jumps button{flex:1;border:1px solid #d8d6d1;padding:9px 2px;border-radius:22px;font-weight:560;font-size:14px;background:transparent}
+.jumps button:hover{background:white}
+a{text-decoration:none}.downloads a{flex:1;display:flex;align-items:center;gap:6px;padding:13px 6px;justify-content:center;border-radius:11px;background:#e7e5e2;font-weight:650}
+.downloads a.new{background:#5443db;color:white}
+p{margin:14px 0 0;color:#61606a;font-size:14px;line-height:1.75}
+.foot{border-top:1px solid #dedbd3;padding:19px 0;display:flex;align-items:center;justify-content:space-between;margin-top:25px;font-size:14px}
+.foot a{color:#473acd;font-weight:700}#warn{color:#a62407}#warn:empty{margin:0}
+@media(max-width:730px){
+main{max-width:520px;display:block;padding:14px 16px calc(19px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:6px}h1{display:none}.brand{width:100%;font-size:18px}.tabs{margin:11px 0 13px}.tabs button{min-height:37px;font-size:14px}
+.stage{margin:auto;width:min(100%,max(51svh - 63px,208px));border-radius:14px}.jumps{margin:15px 0 12px;gap:6px}.jumps button{font-size:13px;padding:8px 0}
+p{font-size:13px;margin:10px 0 0}.foot{margin-top:15px;padding:14px 0}.downloads a{font-size:14px}
+}
+</style>
+<main>
+<header><div class="brand"><svg width="29" height="29" viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="7" width="34" height="32" rx="8" fill="#a49aff" transform="rotate(-15 20 25)"/><rect x="7" y="2" width="34" height="34" rx="9" stroke="white" stroke-width="2" fill="#604cf4"/><circle cx="18" cy="12" r="4" fill="#ffdd73"/><path fill="white" d="M12 26l7-8 5 4 7-9 5 8v7q0 3-3 3H15q-3 0-3-5"/></svg>CX99 · 拼个图<small>30 秒 / 中文</small></div>
+<h1>四张照片，<br>拼成一张。</h1></header>
+<div class="tabs" role="group" aria-label="在当前时间切换版本">
+<button data-v="b" aria-pressed="true">B · 四张入画</button>
+<button data-v="a" aria-pressed="false">A · 窗边那桌</button>
+</div>
+<div class="stage">
+<video id="a" playsinline webkit-playsinline preload="metadata" poster="../stitch/cover.jpg" src="../stitch/cafe.mp4" aria-label="A 窗边那桌" aria-hidden="true"></video>
+<video id="b" class="on" playsinline webkit-playsinline preload="metadata" poster="cover-b.jpg" src="cafe-b.mp4" aria-label="B 四张入画"></video>
+<button id="play" aria-label="播放短片"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="white" d="M9 4 Q8 4 8 7V25Q8 30 12 27L28 17Q30 16 28 15L12 5Q11 4 9 4"/></svg></button>
+</div>
+<div class="info">
+<div class="jumps"><button data-t="0">看开场</button><button data-t="11.9">选四宫格</button><button data-t="17.4">看成图</button><button data-t="25">看片尾</button></div>
+<div class="downloads">
+<a class="new" href="https://github.com/lance-baba/framepilot-preview/releases/download/cx99-stitch-zh-02/CX99-Stitch-B-ZH.mp4" download>↓ 下载 B 高清版</a>
+<a href="https://github.com/lance-baba/framepilot-preview/releases/download/cx99-stitch-zh-01/CX99-Stitch-ZH.mp4" download>↓ 下载 A 高清版</a>
+</div>
+<p id="warn" role="alert"></p>
+<p>播放时点上方的 A 或 B，就能从同一秒接着看。两版使用相同的照片、对白和音乐。</p>
+<p>高清 MP4 · 1080 × 1920<br>B 版 29.4 MB　/　A 版 41.0 MB</p>
+<div class="foot"><small>iPhone 可在 Safari 下载后存到相册</small><a href="https://www.cx99.asia/#/t/stitch/v1">去拼个图 ↗</a></div>
+</div></main>
+<script>
+const q=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+let active=q('#b'),play=q('#play'),warn=q('#warn'),virgin=true,at=0
+function seek(v,t){
+ at=t
+ if(v.readyState>=1){v.currentTime=t;return}
+ v.onloadedmetadata=()=>{if(active===v)v.currentTime=at}
+}
+function start(){
+ let v=active;warn.textContent='';virgin=false;play.hidden=true;v.controls=true
+ v.play().catch(e=>{if(active===v && e.name!=='AbortError'){
+  play.hidden=false;warn.textContent='请再点一次播放，或直接下载高清版。'
+ }})
+}
+for(const v of all('video')){
+ v.addEventListener('playing',()=>{if(active!==v)v.pause();else{play.hidden=true;warn.textContent=''}})
+ v.addEventListener('ended',()=>{if(active===v)play.hidden=false})
+ v.addEventListener('error',()=>{if(active===v)warn.textContent='浏览器未能载入预览，请用系统浏览器打开或下载高清版。'})
+}
+for(const b of all('[data-v]'))b.onclick=()=>{
+ let next=q('#'+b.dataset.v)
+ if(next===active)return
+ let old=active,running=!old.paused&&!old.ended,pos=old.ended?0:old.readyState?old.currentTime:at
+ old.pause();old.controls=false;old.className='';old.setAttribute('aria-hidden','true')
+ active=next;next.className='on';next.removeAttribute('aria-hidden')
+ for(const x of all('[data-v]'))x.setAttribute('aria-pressed',x===b)
+ warn.textContent='';play.hidden=!virgin&&!old.ended
+ if(!virgin){next.controls=true;seek(next,pos)}
+ if(running)start()
+}
+for(const b of all('[data-t]'))b.onclick=()=>{seek(active,+b.dataset.t);start()}
+play.onclick=start
+</script>
+</html>
