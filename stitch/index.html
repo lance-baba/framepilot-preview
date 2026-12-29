@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18120e">
+<title>拼个图 · 窗边那桌 ｜ CX99</title>
+<meta name="description" content="一张照片，怎么拍得下整家咖啡馆？看看四张照片怎样拼成一张。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#18120e;color:#fff7e9}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 24% 17%,#4a2e1d,transparent 62%);pointer-events:none;z-index:-1}
+main{width:min(94vw,895px);margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(35px,6vw,100px);padding:28px 20px}
+article{display:flex;flex-direction:column;align-items:flex-start}
+header,.brand,.link,button{display:flex;align-items:center}
+header{justify-content:space-between;width:100%;color:#e8c5aa;border-bottom:1px solid #f6dbc330;padding-bottom:15px;font-size:12px;letter-spacing:.12em}
+.brand{font-weight:900;font-size:22px;color:#fff1dc;letter-spacing:-.04em;gap:6px}
+.brand svg{width:31px;height:25px}
+figure{position:relative;overflow:hidden;margin:0;background:black;width:min(46vw,48vh,414px);aspect-ratio:9/16;border-radius:19px;box-shadow:0 18px 72px #0007}
+video{width:100%;height:100%;display:block;object-fit:contain}
+button{border:1px solid #fff8;background:#1a100bb5;backdrop-filter:blur(15px);color:#fff;border-radius:40px;position:absolute;left:50%;transform:translateX(-50%);top:60%;font-family:inherit;font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap;cursor:pointer;padding:12px 19px;gap:9px}
+button:before{content:"";border:7px solid transparent;border-left:11px solid #fff;margin-right:-4px}
+button[hidden]{display:none}
+h1{font-family:"Songti SC","Noto Serif SC","SimSun",serif;font-size:clamp(51px,5vw,69px);font-weight:900;margin:34px 0 5px;letter-spacing:.01em}
+.story{color:#ffc391;font-size:20px;letter-spacing:.1em;margin:0 0 10px}
+.line{font-size:16px;color:#e3cdb9;margin:7px 0 32px;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.link{padding:15px 16px;border-radius:12px;font-weight:750;justify-content:center;color:#2b1609;background:#ffb576;width:100%;gap:9px}
+.link svg{height:20px}
+.info{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:16px 0;color:#e3c7ac;font-size:13px;width:100%}
+.info a{border-bottom:1px solid #e3c7ac}
+small{color:#c6ae9b;font-size:12px;line-height:1.8}
+@media(max-width:730px){
+ main{display:flex;flex-direction:column;justify-content:flex-start;width:100%;padding:12px 18px calc(23px + env(safe-area-inset-bottom));gap:13px}
+ figure{width:min(100%,40svh,390px);border-radius:14px;order:1}
+ article{display:contents}header{order:0;max-width:435px;margin:0 auto;padding:0 0 9px}
+ header:after{content:"拼个图　·　窗边那桌";font-weight:600;letter-spacing:.05em;font-size:14px;color:#ffddbe}
+ .brand{font-size:19px}.brand svg{width:27px}header>span,.story,.line,h1{display:none}
+ .link{order:2;max-width:415px;padding:13px}.info{order:3;max-width:415px;margin:0}small{order:4;max-width:415px}
+}
+</style>
+</head>
+<body>
+<main>
+<figure>
+<video playsinline webkit-playsinline preload="none" controls poster="cover.jpg" src="cafe.mp4" aria-label="拼个图，窗边那桌，30 秒中文短片"></video>
+<button type="button" hidden>播放短片　00:30</button>
+</figure>
+<article>
+<header><div class="brand"><svg viewBox="0 0 38 31" aria-hidden="true"><path d="M0 26 22 0l-3 26H0Zm0 2h35l-5 3H6Z" fill="#ffae64"/><path d="M22 26 25 2l12 24Z" fill="currentColor"/></svg>CX99</div><span>工具短片　/　30 秒</span></header>
+<h1>拼个图</h1><p class="story">窗边那桌</p>
+<p class="line">朋友说，发张照片看看。<br>窗边的座位、咖啡和可颂，怎么选？</p>
+<a class="link" href="https://github.com/lance-baba/framepilot-preview/releases/download/cx99-stitch-zh-01/CX99-Stitch-ZH.mp4" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载高清 MP4</a>
+<div class="info"><span>1080 × 1920　·　30 秒　·　41 MB</span><a href="https://www.cx99.asia/#/t/stitch/v1">试试拼个图 ↗</a></div>
+<small>微信内无法下载时，请用浏览器打开。iPhone 下载后，在“文件”中点分享，选择“存储视频”。</small>
+</article>
+</main>
+<script>
+const video=document.querySelector('video'),button=document.querySelector('button')
+video.controls=false;button.hidden=false
+button.onclick=()=>{button.hidden=true;video.controls=true;video.play().catch(()=>{button.hidden=false})}
+video.addEventListener('playing',()=>{button.hidden=true;video.controls=true})
+video.addEventListener('ended',()=>{button.hidden=false;video.controls=false;video.currentTime=0})
+</script>
+</body>
+</html>
