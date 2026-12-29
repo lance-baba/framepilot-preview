@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050f20">
+<meta property="og:image" content="https://lance-baba.github.io/framepilot-preview/world-time/cover.jpg">
+<title>全球约时间 · 共同的半小时 | CX99</title>
+<style>
+*{box-sizing:border-box}
+html{background:#050f20}body{margin:0;font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#f2f5fa;background:radial-gradient(ellipse at 28% 40%,#112c4c 0%,#050f20 62%,#030a14 100%)}
+a{color:inherit;text-decoration:none}a,button{touch-action:manipulation;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:2px solid #ffda94;outline-offset:3px}
+main{max-width:1040px;margin:auto;min-height:100svh;padding:36px;display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;gap:0 9%}
+.hero{width:min(100%,49svh);grid-column:1;grid-row:1/4;justify-self:center;position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:17px;box-shadow:0 9px 30px #01070f83;outline:1px solid #cadaf438}
+video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+button{position:absolute;inset:0;margin:auto;display:grid;place-items:center;border:1px solid #fff1cecc;width:67px;height:67px;border-radius:50%;color:#ffebc7;background:#07172cae;backdrop-filter:blur(5px)}
+button[hidden]{display:none}header,.body,.foot{grid-column:2}header{align-self:end;margin-bottom:25px;display:flex;align-items:center;gap:10px}
+header strong{font-size:19px;font-weight:650;letter-spacing:.01em}
+header a{margin-left:auto;color:#b8c9da;font-size:13px;padding:8px 0}
+.body{align-self:start;position:relative}
+h1{font:600 clamp(40px,4vw,53px)/1.42 'Songti SC','Noto Serif SC',serif;margin:0 0 24px}
+h1 span{color:#ffdb9e}small,p{color:#adbed3}p{line-height:1.8;margin:22px 0}
+.action{display:flex;align-items:center;gap:10px}
+.link,.info a{display:flex;justify-content:center;align-items:center;gap:8px;padding:14px 6px;border-radius:10px;font-size:16px;font-weight:650}
+.link{background:#ffdc9a;color:#091627;flex:1.15}
+.info{flex:1}.info a{box-shadow:inset 0 0 0 1px #61748a;color:#e9f1fa}
+small{display:block;margin:16px 0 0;font-size:13px;line-height:1.7}
+.foot{align-self:start;display:flex;color:#98aabf;font-size:13px;padding:18px 0;margin-top:22px;border-top:1px solid #253954}
+#warning{color:#ffdfad}#warning:empty{margin:0}
+@media(max-width:740px){
+ main{display:block;padding:13px 17px calc(17px + env(safe-area-inset-bottom));max-width:498px}
+ header{margin:0 0 14px;gap:7px}header strong{font-size:16px}header a{font-size:13px}
+ .hero{width:min(100%,max(51svh - 69px,207px));margin:auto}h1{display:none}
+ .action{margin:18px 0 0}.link,.info a{font-size:15px;padding:12px 4px}small{font-size:12.5px;text-align:center;margin-top:10px}
+ p{margin:16px 0;font-size:14px}.foot{margin:16px 0 0;padding:12px 0}
+}
+</style>
+<main>
+<header><svg width="27" height="27" viewBox="-47 -45 94 90" aria-hidden="true"><g transform="rotate(-24)"><circle r="33" fill="#315fba"/><circle cx="-12" cy="-12" r="16" fill="#ffda90"/><ellipse rx="44" ry="13" fill="none" stroke="#fff" stroke-width="3.6"/></g></svg><strong>全球约时间</strong><a href="../stitch-compare/">看上一支 · 拼个图 ↗</a></header>
+<section class="hero">
+<video src="world-time.mp4" poster="cover.jpg" playsinline webkit-playsinline preload="metadata" aria-label="全球约时间，共同的半小时"></video>
+<button aria-label="播放短片"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M9 4Q8 4 8 7V25Q8 30 12 27L28 17Q30 16 28 15L12 5Q11 4 9 4"/></svg></button>
+</section>
+<div class="body">
+<h1>四座城市，<br><span>共同的半小时。</span></h1>
+<div class="action"><a class="link" href="https://github.com/lance-baba/framepilot-preview/releases/download/cx99-world-time-zh-01/CX99-World-Time-ZH.mp4" download>↓ 下载高清版</a><div class="info"><a href="https://www.cx99.asia/#/t/meet-across-time-zones/v1">打开工具 ↗</a></div></div>
+<small>30 秒　·　1080 × 1920　·　MP4　·　44.6 MB</small>
+<p id="warning" role="alert"></p>
+<p>上海、东京、伦敦、纽约，几点开会大家都方便？选好日期和时长，找出共同的空档，再把四地时间放进一张分享图。</p>
+<div class="foot">iPhone 可用 Safari 下载，打开文件后选择“存储视频”。</div>
+</div>
+</main>
+<script>
+const v=document.querySelector("video"),b=document.querySelector("button"),m=document.querySelector("#warning")
+b.onclick=()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{b.hidden=false;m.textContent="请再点一次播放，或下载高清版。"})}
+v.onplaying=()=>{b.hidden=true;m.textContent=""}
+v.onended=()=>{b.hidden=false}
+v.onerror=()=>{m.textContent="当前浏览器未能载入视频，请用系统浏览器打开或下载。"}
+</script></html>
